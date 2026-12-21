@@ -156,6 +156,10 @@ function buildCss(st, info) {
       rules.push(
         `.portal-agent-section:not(:has([data-slot="agent-group"]${t})) { display: none !important; }`
       )
+      // 没有任何智能体的设备组（如不可达连接）只剩「暂无智能体。」空状态，扁平模式下整组藏掉
+      rules.push(
+        '[data-slot="gateway-group"]:not(:has([data-slot="agent-group"])) { display: none !important; }'
+      )
     }
   }
 
